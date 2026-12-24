@@ -17,8 +17,8 @@ export const profile = {
   whatsappHref: 'https://wa.me/60194374069',
   githubUrl: 'https://github.com/muhdikmal96',
   githubHandle: 'muhdikmal96',
-  linkedinUrl: 'https://www.linkedin.com/in/muhammad-ikmal-bin-russli-1b8600319',
-  linkedinHandle: 'linkedin.com/in/muhammad-ikmal-bin-russli-1b8600319',
+  linkedinUrl: 'https://www.linkedin.com/in/ikmalrussli',
+  linkedinHandle: 'linkedin.com/in/ikmalrussli',
   // Place your PDF at public/resume.pdf to enable direct resume download
   resumePath: '/resume.pdf',
   heroMetrics: [
