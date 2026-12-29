@@ -1,6 +1,6 @@
 export const profile = {
   fullName: 'Muhammad Ikmal Bin Russli',
-  shortName: 'Ikmal Russli',
+  shortName: 'Ikmal',
   roleTarget: 'Software Engineering · Full-Stack · QA Intern',
   availabilityBadge: 'Available for Degree Internship · Feb – Jul 2027',
   internshipPeriod: '15 February 2027 – 2 July 2027 (20 Weeks)',

@@ -39,9 +39,11 @@ export default function Navbar() {
           href="#top"
           className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-ink"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-card font-mono text-xs font-semibold text-accent shadow-2xs transition-transform duration-200 group-hover:-rotate-3 group-hover:border-accent/50">
-            IR
-          </span>
+          <img
+            src="/favicon.svg"
+            alt="Ikmal logo"
+            className="h-8 w-8 rounded-lg shadow-2xs transition-transform duration-200 group-hover:-rotate-3"
+          />
           <span className="transition-colors group-hover:text-accent">
             {profile.shortName}
           </span>
