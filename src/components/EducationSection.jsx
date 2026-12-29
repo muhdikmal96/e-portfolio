@@ -8,8 +8,10 @@ import {
   MapPin,
   Users,
   CheckCircle2,
+  BadgeCheck,
+  ExternalLink,
 } from 'lucide-react';
-import { education, experience, leadership } from '../data/portfolio';
+import { certifications, education, experience, leadership } from '../data/portfolio';
 import { SpotlightCard } from './MotionPrimitives';
 
 export default function EducationSection() {
@@ -112,7 +114,78 @@ export default function EducationSection() {
           ))}
         </div>
 
-        {/* 2. Leadership & Community Impact (ISP573 Forum + SULAM ICT652) */}
+        {/* 2. Verified QA Certifications */}
+        <div className="mb-10">
+          <div className="mb-4 flex items-center gap-2">
+            <BadgeCheck className="h-4 w-4 text-accent" />
+            <h3 className="font-mono text-xs font-semibold tracking-wider text-accent uppercase">
+              Verified Certifications
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {certifications.map((cert, idx) => (
+              <SpotlightCard
+                key={cert.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{
+                  duration: 0.48,
+                  delay: idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -3 }}
+                className="flex flex-col justify-between rounded-2xl border border-line bg-card p-6 shadow-2xs transition-colors hover:border-accent/45"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-accent-soft px-2.5 py-1 font-mono text-[11px] font-semibold text-accent">
+                      <BadgeCheck className="h-3.5 w-3.5" />
+                      Verified Credential
+                    </span>
+                    <span className="font-mono text-xs text-faint">
+                      {cert.date}
+                    </span>
+                  </div>
+
+                  <h4 className="mt-4 font-serif text-xl leading-snug text-ink">
+                    {cert.title}
+                  </h4>
+                  <p className="mt-1 font-mono text-xs text-muted">
+                    {cert.issuer}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    {cert.summary}
+                  </p>
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {cert.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-line bg-subtle px-2 py-0.5 font-mono text-[11px] text-muted"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-semibold text-accent transition-opacity hover:opacity-80"
+                  >
+                    Verify
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+
+        {/* 3. Leadership & Community Impact (ISP573 Forum + SULAM ICT652) */}
         <div className="mb-10 grid grid-cols-1 gap-5 md:grid-cols-2">
           {leadership.map((item, idx) => (
             <SpotlightCard
@@ -194,10 +267,12 @@ export default function EducationSection() {
                     </span>
                   </div>
 
-                  <span className="inline-flex items-center gap-1 rounded-md bg-accent-soft px-2.5 py-1 font-mono text-xs font-semibold text-accent">
-                    <Award className="h-3.5 w-3.5" />
-                    CGPA {deg.cgpa}
-                  </span>
+                  {deg.cgpa && (
+                    <span className="inline-flex items-center gap-1 rounded-md bg-accent-soft px-2.5 py-1 font-mono text-xs font-semibold text-accent">
+                      <Award className="h-3.5 w-3.5" />
+                      CGPA {deg.cgpa}
+                    </span>
+                  )}
                 </div>
 
                 <h3 className="mt-4 font-serif text-2xl leading-snug text-ink">

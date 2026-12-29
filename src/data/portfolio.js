@@ -23,7 +23,7 @@ export const profile = {
   resumePath: '/resume.pdf',
   heroMetrics: [
     { value: 3, suffix: '', label: 'Web Systems Built' },
-    { value: 3.04, decimals: 2, suffix: '', label: 'Current Degree CGPA' },
+    { value: 2, suffix: '', label: 'Verified QA Certs' },
     { value: 5.5, decimals: 1, suffix: ' mo', label: 'Prior Intern (TF UTeM)' },
     { value: 20, suffix: ' wks', label: '2027 Intern Window' },
   ],
@@ -217,12 +217,14 @@ export const skillGroups = [
     category: 'Systems Analysis & QA',
     description: 'Turning user requirements into testable, well-structured software.',
     items: [
-      'Requirements & System Design',
-      'UML & ERD Modeling',
-      'Test Case Design',
+      'Playwright (E2E Automation)',
+      'Postman (REST API Testing)',
       'PHPUnit',
       'Black-Box & Regression Testing',
+      'Test Case Design',
       'Bug Reporting & Verification',
+      'Requirements & System Design',
+      'UML & ERD Modeling',
     ],
   },
 ];
@@ -268,6 +270,30 @@ export const leadership = [
   },
 ];
 
+export const certifications = [
+  {
+    title: 'Introduction to Playwright',
+    issuer: 'Test Automation University (Applitools)',
+    date: 'Dec 2026',
+    credentialId: '7c2e8417',
+    credentialUrl: 'https://testautomationu.applitools.com/certificate/?id=7c2e8417',
+    summary:
+      'Completed end-to-end browser automation fundamentals covering Playwright test runner, locators, assertions, Page Object Model (POM), visual regression, and Trace Viewer debugging.',
+    tags: ['Playwright', 'E2E Automation', 'Page Object Model', 'Trace Viewer'],
+  },
+  {
+    title: 'API Beginner Path (v12)',
+    issuer: 'Postman Academy · Verified via Credly',
+    date: 'Dec 2026',
+    credentialId: '966db03e-9a84-4bbe-a9c8-6c18338ecc95',
+    credentialUrl:
+      'https://www.credly.com/badges/966db03e-9a84-4bbe-a9c8-6c18338ecc95/linked_in_profile',
+    summary:
+      'Earned Postman’s official digital badge covering REST API workflows, HTTP methods & status codes, collections, request testing, and automated post-response assertions.',
+    tags: ['Postman', 'REST API Testing', 'Assertions', 'Credly Verified'],
+  },
+];
+
 export const education = {
   degrees: [
     {
@@ -286,8 +312,8 @@ export const education = {
       title: 'Diploma in Computer Science',
       institution: 'Universiti Teknologi MARA (UiTM) Cawangan Melaka, Kampus Jasin',
       faculty: 'College of Computing, Informatics and Mathematics',
-      period: 'Completed · Interned at TF UTeM (Sep 2024 – Feb 2025)',
-      cgpa: '3.00 / 4.00',
+      period: 'Oct 2022 – Feb 2025 · Interned at TF UTeM',
+      cgpa: null,
       highlight:
         'Credit-exempted directly into Degree Part 3 with strong grounding in Programming I & II, Object-Oriented Programming, Data Communication, and Front-End fundamentals.',
     },
