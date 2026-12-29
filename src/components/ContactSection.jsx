@@ -143,13 +143,8 @@ export default function ContactSection() {
         </SpotlightCard>
 
         {/* Minimal Editorial Colophon */}
-        <footer className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-xs text-faint sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} {profile.fullName}.
-          </p>
-          <p className="font-mono text-[11px]">
-            Built with React, Vite, Tailwind CSS &amp; Framer Motion
-          </p>
+        <footer className="mt-14 border-t border-line pt-6 text-xs text-faint">
+          <p>© {new Date().getFullYear()} {profile.fullName}</p>
         </footer>
       </div>
     </section>
