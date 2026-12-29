@@ -73,7 +73,9 @@ export default function ContactSection() {
               <Magnetic className="w-full" strength={0.12}>
                 <motion.a
                   whileTap={{ scale: 0.98 }}
-                  href={`mailto:${profile.email}?subject=Internship%20Opportunity%20%E2%80%94%20Muhammad%20Ikmal`}
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent('Internship Opportunity — Muhammad Ikmal')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-paper shadow-xs transition-colors hover:bg-accent"
                 >
                   <Mail className="h-4 w-4" />
