@@ -5,10 +5,10 @@ import ScrollFade from './ScrollFade';
 
 const filterOptions = [
   { id: 'all', label: 'All layers' },
-  { id: 'frontend', label: 'Front-End' },
-  { id: 'backend', label: 'Back-End' },
+  { id: 'engineering', label: 'QA & Systems' },
   { id: 'database', label: 'Database & Cloud' },
-  { id: 'engineering', label: 'Systems & QA' },
+  { id: 'backend', label: 'Back-End' },
+  { id: 'frontend', label: 'Front-End' },
 ];
 
 export default function SkillsSection() {

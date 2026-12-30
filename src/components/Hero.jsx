@@ -19,17 +19,32 @@ const easeOutExpo = [0.16, 1, 0.3, 1];
 
 const workbenchTabs = [
   {
+    id: 'qa',
+    label: 'QA Track',
+    icon: ShieldCheck,
+    badge: 'Software QA Focus',
+    title: 'UAT, Playwright, Postman & QA Docs',
+    description:
+      'Served as an independent QA tester evaluating CEMS, co-authored STD/STR & test cases for Team PYXIS, and earned verified Playwright & Postman credentials.',
+    specs: [
+      { key: 'Manual & UAT', val: 'Black-Box · UAT · STD / STR' },
+      { key: 'E2E Testing', val: 'Playwright · POM · Trace Viewer' },
+      { key: 'API & Unit', val: 'Postman v12 · PHPUnit Tests' },
+    ],
+    link: { label: 'See QA showcase', href: '#qa-testing' },
+  },
+  {
     id: 'deployed',
     label: 'nrstay.app',
     icon: Server,
     badge: 'Live Production',
     title: 'UiTM Off-Campus Housing & Matching',
     description:
-      'Dockerized Laravel 12 + Neon PostgreSQL deployed 24/7 on Google Cloud Run with a Python MyKad/selfie e-KYC service and PDF tenancy workflows.',
+      'Dockerized Laravel 12 + Neon PostgreSQL deployed 24/7 on Google Cloud Run with Python e-KYC verification, Sentry monitoring, and PHPUnit feature tests.',
     specs: [
       { key: 'Runtime', val: 'Google Cloud Run · Docker' },
       { key: 'Database', val: 'Neon Serverless PostgreSQL' },
-      { key: 'Verification', val: 'Python Face e-KYC + Admin QA' },
+      { key: 'Quality & Auth', val: 'PHPUnit · Sentry · Python e-KYC' },
     ],
     link: { label: 'Open nrstay.app', href: 'https://nrstay.app' },
   },
@@ -48,25 +63,10 @@ const workbenchTabs = [
     ],
     link: { label: 'Jump to experience', href: '#education' },
   },
-  {
-    id: 'qa',
-    label: 'QA Track',
-    icon: ShieldCheck,
-    badge: 'Verified Certs',
-    title: 'Playwright, Postman & Independent QA',
-    description:
-      'Served as an independent software tester for CEMS alongside Playwright E2E automation and Postman REST API verification badges.',
-    specs: [
-      { key: 'E2E Testing', val: 'Playwright · POM · Trace Viewer' },
-      { key: 'API Testing', val: 'Postman v12 · Assertions' },
-      { key: 'Field Role', val: 'Independent QA Tester (CEMS)' },
-    ],
-    link: { label: 'See QA showcase', href: '#qa-testing' },
-  },
 ];
 
 export default function Hero() {
-  const [activeTab, setActiveTab] = useState('deployed');
+  const [activeTab, setActiveTab] = useState('qa');
   const [photoOpen, setPhotoOpen] = useState(false);
   const heroRef = useRef(null);
 
@@ -149,7 +149,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.08, ease: easeOutExpo }}
               className="mt-7 font-display text-4xl leading-[1.03] font-extrabold tracking-[-0.035em] text-ink text-balance sm:text-6xl"
             >
-              Building practical, tested web applications.
+              Software QA &amp; Testing Intern with full-stack system knowledge.
             </motion.h1>
 
             <motion.p
@@ -329,7 +329,7 @@ export default function Hero() {
 
                     <div className="mt-5 flex items-center justify-between">
                       <span className="text-xs text-faint">
-                        Target: Full-Stack · Backend · QA
+                        Target: Software QA · UAT · System Analyst
                       </span>
                       <a
                         href={currentTab.link.href}
