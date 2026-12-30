@@ -149,7 +149,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.08, ease: easeOutExpo }}
               className="mt-7 font-display text-4xl leading-[1.03] font-extrabold tracking-[-0.035em] text-ink text-balance sm:text-6xl"
             >
-              Engineering web systems built to ship &amp; hold up.
+              Building practical, tested web applications.
             </motion.h1>
 
             <motion.p
