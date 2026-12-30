@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowDownRight,
@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   MapPin,
   Calendar,
+  X,
 } from 'lucide-react';
 import { profile } from '../data/portfolio';
 
@@ -66,7 +67,17 @@ const workbenchTabs = [
 
 export default function Hero() {
   const [activeTab, setActiveTab] = useState('deployed');
+  const [photoOpen, setPhotoOpen] = useState(false);
   const heroRef = useRef(null);
+
+  useEffect(() => {
+    if (!photoOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setPhotoOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [photoOpen]);
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
@@ -98,18 +109,28 @@ export default function Hero() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left 7 Cols: Compact Avatar Header + Bold Kinetic Headline + CTAs */}
           <div className="lg:col-span-7">
-            {/* Compact Identity Chip (tasteful avatar, NOT a giant face!) */}
+            {/* Compact Identity Chip (click avatar to enlarge in a clean popup) */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: easeOutExpo }}
               className="inline-flex items-center gap-3 rounded-2xl border border-line bg-surface/90 p-1.5 pr-4 shadow-sm backdrop-blur-md"
             >
-              <img
-                src={profile.portrait}
-                alt={profile.portraitAlt}
-                className="h-11 w-11 rounded-xl object-cover object-top ring-1 ring-line"
-              />
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setPhotoOpen(true)}
+                aria-label="View profile photo"
+                title="View profile photo"
+                className="relative shrink-0 overflow-hidden rounded-xl ring-1 ring-line transition-all hover:ring-2 hover:ring-accent"
+              >
+                <img
+                  src={profile.portrait}
+                  alt={profile.portraitAlt}
+                  className="h-11 w-11 object-cover object-top"
+                />
+              </motion.button>
               <div className="leading-tight">
                 <p className="text-sm font-semibold text-ink">
                   {profile.fullName}
@@ -335,6 +356,58 @@ export default function Hero() {
           </motion.div>
         </div>
       </motion.div>
+
+      {/* Profile Photo Popup */}
+      <AnimatePresence>
+        {photoOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setPhotoOpen(false)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Profile photo preview"
+          >
+            <motion.div
+              initial={{ scale: 0.88, opacity: 0, y: 12 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 8 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-xs overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl sm:max-w-sm"
+            >
+              <button
+                type="button"
+                onClick={() => setPhotoOpen(false)}
+                aria-label="Close profile photo"
+                className="absolute top-3 right-3 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-accent hover:text-accent-ink"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <div className="aspect-[4/4.6] w-full overflow-hidden bg-elevated">
+                <img
+                  src={profile.portrait}
+                  alt={profile.portraitAlt}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+
+              <div className="border-t border-line bg-surface px-4 py-3">
+                <p className="font-display text-sm font-bold text-ink">
+                  {profile.fullName}
+                </p>
+                <p className="mt-0.5 text-xs text-muted">
+                  B.IS (Hons.) Information Systems Engineering · UiTM Jasin
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
