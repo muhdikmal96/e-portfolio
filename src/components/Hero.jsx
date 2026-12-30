@@ -1,358 +1,340 @@
-import { useRef, useState } from 'react';
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowDownRight,
+  ArrowUpRight,
   Github,
   Linkedin,
   Mail,
-  Layers,
-  Database,
+  Terminal,
+  Server,
   ShieldCheck,
-  Briefcase,
-  Sparkles,
+  MapPin,
+  Calendar,
 } from 'lucide-react';
 import { profile } from '../data/portfolio';
-import {
-  AnimatedCounter,
-  Magnetic,
-  SpotlightCard,
-  TiltCard,
-  TypewriterRoles,
-} from './MotionPrimitives';
 
-const typewriterRoles = [
-  'Full-Stack Web Developer (Laravel · React)',
-  'Systems Analyst (SRS · SDD · UML)',
-  'Database & Java Enterprise Builder',
-  'Software QA & Independent Tester',
-];
+const easeOutExpo = [0.16, 1, 0.3, 1];
 
-const focusTracks = [
+const workbenchTabs = [
   {
-    id: 'fullstack',
-    label: 'Full-Stack',
-    icon: Layers,
-    summary:
-      'Builds end-to-end web apps in Laravel 12, React, Tailwind CSS, and Java with clean MVC separation and role-based workflows.',
+    id: 'deployed',
+    label: 'nrstay.app',
+    icon: Server,
+    badge: 'Live Production',
+    title: 'UiTM Off-Campus Housing & Matching',
+    description:
+      'Dockerized Laravel 12 + Neon PostgreSQL deployed 24/7 on Google Cloud Run with a Python MyKad/selfie e-KYC service and PDF tenancy workflows.',
+    specs: [
+      { key: 'Runtime', val: 'Google Cloud Run · Docker' },
+      { key: 'Database', val: 'Neon Serverless PostgreSQL' },
+      { key: 'Verification', val: 'Python Face e-KYC + Admin QA' },
+    ],
+    link: { label: 'Open nrstay.app', href: 'https://nrstay.app' },
   },
   {
-    id: 'systems',
-    label: 'Systems & DB',
-    icon: Database,
-    summary:
-      'Turns user requirements into clean relational database schemas, intuitive UI layouts, and maintainable backend architecture.',
+    id: 'internship',
+    label: 'TF UTeM',
+    icon: Terminal,
+    badge: '5.5 Mo Prior Intern',
+    title: 'Drone Training Evaluation System',
+    description:
+      'Built end-to-end in PHP, MySQL, and JavaScript at Teaching Factory UTeM to digitize evaluator onboarding, flight checklists, and automated reports.',
+    specs: [
+      { key: 'Duration', val: 'Sep 2024 – Feb 2025' },
+      { key: 'Core Stack', val: 'PHP · MySQL · PHPMailer' },
+      { key: 'Scope', val: 'ERD, Backend, Reports & Studio IT' },
+    ],
+    link: { label: 'Jump to experience', href: '#education' },
   },
   {
     id: 'qa',
-    label: 'QA & Testing',
+    label: 'QA Track',
     icon: ShieldCheck,
-    summary:
-      'Writes Software Test Descriptions (STD), PHPUnit suites, and serves as an independent QA tester verifying peer systems.',
+    badge: 'Verified Certs',
+    title: 'Playwright, Postman & Independent QA',
+    description:
+      'Served as an independent software tester for CEMS alongside Playwright E2E automation and Postman REST API verification badges.',
+    specs: [
+      { key: 'E2E Testing', val: 'Playwright · POM · Trace Viewer' },
+      { key: 'API Testing', val: 'Postman v12 · Assertions' },
+      { key: 'Field Role', val: 'Independent QA Tester (CEMS)' },
+    ],
+    link: { label: 'See QA showcase', href: '#qa-testing' },
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.09, delayChildren: 0.05 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
 export default function Hero() {
-  const [activeTrack, setActiveTrack] = useState('fullstack');
-  const sectionRef = useRef(null);
+  const [activeTab, setActiveTab] = useState('deployed');
+  const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
-    target: sectionRef,
+    target: heroRef,
     offset: ['start start', 'end start'],
   });
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.72, 1], [1, 0.9, 0]);
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, -28]);
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 42]);
-  const badgeY = useTransform(scrollYProgress, [0, 1], [0, -28]);
-
-  const currentTrack =
-    focusTracks.find((t) => t.id === activeTrack) || focusTracks[0];
+  const currentTab =
+    workbenchTabs.find((t) => t.id === activeTab) || workbenchTabs[0];
 
   return (
-    <>
-      <section
-        id="top"
-        ref={sectionRef}
-        className="relative overflow-hidden border-b border-line"
+    <section id="top" ref={heroRef} className="relative overflow-hidden border-b border-line">
+      {/* Subtle Architectural Grid + Top Radial Ambient Glow */}
+      <div
+        className="studio-grid pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_0%,black_30%,transparent_100%)]"
+        aria-hidden="true"
+      />
+      <motion.div
+        animate={{ opacity: [0.12, 0.2, 0.12], scale: [1, 1.04, 1] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -top-36 left-1/2 h-96 w-[720px] -translate-x-1/2 rounded-full bg-accent blur-[120px]"
+        aria-hidden="true"
+      />
+
+      <motion.div
+        style={{ opacity: heroOpacity, y: heroY }}
+        className="relative mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-24"
       >
-        {/* Architectural Dot-Grid Backdrop */}
-        <div
-          className="dot-pattern pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_40%,transparent_85%)]"
-          aria-hidden="true"
-        />
-
-        {/* Subtle Breathing Ambient Glow */}
-        <motion.div
-          animate={{ scale: [1, 1.08, 1], opacity: [0.1, 0.18, 0.1] }}
-          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute -top-28 left-1/2 h-80 w-[680px] -translate-x-1/2 rounded-full bg-accent blur-3xl"
-          aria-hidden="true"
-        />
-
-        <div className="relative mx-auto max-w-6xl px-5 pt-12 pb-14 sm:px-8 sm:pt-18 sm:pb-20">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Left Column: Kinetic Headline, Typewriter Role & Magnetic CTAs */}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left 7 Cols: Compact Avatar Header + Bold Kinetic Headline + CTAs */}
+          <div className="lg:col-span-7">
+            {/* Compact Identity Chip (tasteful avatar, NOT a giant face!) */}
             <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-              className="lg:col-span-7"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: easeOutExpo }}
+              className="inline-flex items-center gap-3 rounded-2xl border border-line bg-surface/90 p-1.5 pr-4 shadow-sm backdrop-blur-md"
             >
-              <motion.div variants={itemVariants}>
-                <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-accent/35 bg-card/90 px-3.5 py-1.5 text-xs font-medium text-ink shadow-xs backdrop-blur-xs">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
-                  </span>
-                  <span className="font-mono tracking-tight text-accent">
-                    {profile.availabilityBadge}
-                  </span>
-                </div>
-              </motion.div>
-
-              <motion.div variants={itemVariants} className="mb-2.5 min-h-[22px]">
-                <TypewriterRoles roles={typewriterRoles} />
-              </motion.div>
-
-              <motion.h1
-                variants={itemVariants}
-                className="font-serif text-4xl leading-[1.05] tracking-tight text-ink sm:text-6xl"
-              >
-                {profile.fullName}
-              </motion.h1>
-
-              <motion.p
-                variants={itemVariants}
-                className="mt-5 text-lg leading-relaxed font-medium text-ink/90 sm:text-xl"
-              >
-                {profile.headline}
-              </motion.p>
-
-              <motion.p
-                variants={itemVariants}
-                className="mt-3.5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base"
-              >
-                {profile.summary}
-              </motion.p>
-
-              {/* Primary CTAs with Magnetic Pull */}
-              <motion.div
-                variants={itemVariants}
-                className="mt-8 flex flex-wrap items-center gap-3"
-              >
-                <Magnetic>
-                  <motion.a
-                    whileTap={{ scale: 0.96 }}
-                    href="#projects"
-                    className="group inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-paper shadow-sm transition-colors hover:bg-accent"
-                  >
-                    View Projects
-                    <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-                  </motion.a>
-                </Magnetic>
-
-                <motion.a
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.96 }}
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-xl border border-line bg-card/70 px-4 py-3 text-sm font-medium text-muted transition-colors hover:border-ink/40 hover:text-ink"
-                >
-                  Contact
-                </motion.a>
-
-                <div className="flex items-center gap-2 pt-1 sm:ml-2 sm:pt-0">
-                  {[
-                    {
-                      href: profile.githubUrl,
-                      label: 'GitHub Profile',
-                      icon: Github,
-                      external: true,
-                    },
-                    {
-                      href: profile.linkedinUrl,
-                      label: 'LinkedIn Profile',
-                      icon: Linkedin,
-                      external: true,
-                    },
-                    {
-                      href: `mailto:${profile.email}`,
-                      label: 'Send Email',
-                      icon: Mail,
-                      external: false,
-                    },
-                  ].map((social) => {
-                    const Icon = social.icon;
-                    return (
-                      <motion.a
-                        key={social.label}
-                        whileHover={{ y: -3, scale: 1.08 }}
-                        whileTap={{ scale: 0.94 }}
-                        href={social.href}
-                        target={social.external ? '_blank' : undefined}
-                        rel={social.external ? 'noopener noreferrer' : undefined}
-                        aria-label={social.label}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-muted shadow-2xs transition-colors hover:border-accent/60 hover:text-accent"
-                      >
-                        <Icon className="h-4 w-4" />
-                      </motion.a>
-                    );
-                  })}
-                </div>
-              </motion.div>
-
-              {/* Animated Metrics Strip */}
-              <motion.div
-                variants={itemVariants}
-                className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4"
-              >
-                {profile.heroMetrics.map((metric) => (
-                  <SpotlightCard
-                    key={metric.label}
-                    whileHover={{ y: -4 }}
-                    transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-                    className="rounded-xl border border-line bg-card p-3.5 shadow-2xs transition-colors hover:border-accent/50"
-                  >
-                    <p className="font-mono text-xl font-bold tracking-tight text-ink">
-                      <AnimatedCounter
-                        value={metric.value}
-                        decimals={metric.decimals || 0}
-                        suffix={metric.suffix}
-                      />
-                    </p>
-                    <p className="mt-0.5 text-[11px] leading-snug text-faint">
-                      {metric.label}
-                    </p>
-                  </SpotlightCard>
-                ))}
-              </motion.div>
+              <img
+                src={profile.portrait}
+                alt={profile.portraitAlt}
+                className="h-11 w-11 rounded-xl object-cover object-top ring-1 ring-line"
+              />
+              <div className="leading-tight">
+                <p className="text-sm font-semibold text-ink">
+                  {profile.fullName}
+                </p>
+                <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
+                  <span>Available · Feb – Jul 2027 (20 Weeks)</span>
+                </p>
+              </div>
             </motion.div>
 
-            {/* Right Column: 3D Tilt Portrait Showcase + Floating Parallax Badges */}
-            <motion.div
-              style={{ y: portraitY }}
-              initial={{ opacity: 0, y: 28, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="relative lg:col-span-5"
+            {/* Kinetic Display Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.08, ease: easeOutExpo }}
+              className="mt-7 font-display text-4xl leading-[1.03] font-extrabold tracking-[-0.035em] text-ink text-balance sm:text-6xl"
             >
-              <TiltCard>
-                <SpotlightCard className="rounded-2xl border border-line bg-card p-4 shadow-xl shadow-ink/[0.06] dark:shadow-black/45 sm:p-5">
-                  {/* Portrait Frame */}
-                  <div className="relative overflow-hidden rounded-xl border border-line bg-subtle">
-                    <motion.div
-                      initial={{ scale: 1.08, opacity: 0.85 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                      className="aspect-[4/4.3] w-full overflow-hidden"
+              Engineering web systems built to ship &amp; hold up.
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16, ease: easeOutExpo }}
+              className="mt-5 max-w-[58ch] text-base leading-relaxed text-muted sm:text-[17px]"
+            >
+              {profile.summary}
+            </motion.p>
+
+            {/* Meta Line */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.22, ease: easeOutExpo }}
+              className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-accent" />
+                {profile.location}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="h-3.5 w-3.5 text-accent" />
+                {profile.internshipPeriod}
+              </span>
+            </motion.div>
+
+            {/* Action Buttons + Socials */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.28, ease: easeOutExpo }}
+              className="mt-8 flex flex-wrap items-center gap-3"
+            >
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                href="#projects"
+                className="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-ink shadow-lg shadow-accent/20 transition-opacity hover:opacity-95"
+              >
+                Explore Projects
+                <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </motion.a>
+
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-line-hover hover:bg-elevated"
+              >
+                Get in Touch
+              </motion.a>
+
+              <div className="flex items-center gap-2 sm:ml-2">
+                {[
+                  {
+                    href: profile.githubUrl,
+                    label: 'GitHub',
+                    icon: Github,
+                    external: true,
+                  },
+                  {
+                    href: profile.linkedinUrl,
+                    label: 'LinkedIn',
+                    icon: Linkedin,
+                    external: true,
+                  },
+                  {
+                    href: `mailto:${profile.email}`,
+                    label: 'Email',
+                    icon: Mail,
+                    external: false,
+                  },
+                ].map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <motion.a
+                      key={social.label}
+                      whileHover={{ y: -2, scale: 1.05 }}
+                      whileTap={{ scale: 0.94 }}
+                      href={social.href}
+                      target={social.external ? '_blank' : undefined}
+                      rel={social.external ? 'noopener noreferrer' : undefined}
+                      aria-label={social.label}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-muted transition-colors hover:border-accent/60 hover:text-accent"
                     >
-                      <img
-                        src={profile.portrait}
-                        alt={profile.portraitAlt}
-                        className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.04]"
-                      />
-                    </motion.div>
-
-                    {/* Floating Prior Internship Badge (Top Left) */}
-                    <motion.div
-                      style={{ y: badgeY }}
-                      className="animate-float-slow absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-black/70 px-2.5 py-1.5 font-mono text-[11px] font-medium text-white shadow-lg backdrop-blur-md"
-                    >
-                      <Briefcase className="h-3.5 w-3.5 text-emerald-300" />
-                      <span>Ex-Intern · TF UTeM</span>
-                    </motion.div>
-
-                    {/* Bottom Nameplate Overlay */}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 pt-12 pb-3.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <div>
-                          <p className="text-sm font-semibold text-white">
-                            {profile.shortName}
-                          </p>
-                          <p className="font-mono text-[11px] text-white/80">
-                            UiTM Melaka (Jasin) · CS110 → CS266
-                          </p>
-                        </div>
-                        <span className="animate-float-delayed inline-flex items-center gap-1 rounded-md bg-emerald-500/20 px-2 py-1 font-mono text-[10px] font-semibold text-emerald-200 ring-1 ring-emerald-400/40 backdrop-blur-xs">
-                          <Sparkles className="h-3 w-3" />
-                          Ready 2027
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Compact Interactive Role Fit Switcher */}
-                  <div className="mt-4">
-                    <div className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-subtle/75 p-1">
-                      {focusTracks.map((track) => {
-                        const Icon = track.icon;
-                        const isActive = track.id === activeTrack;
-                        return (
-                          <button
-                            key={track.id}
-                            type="button"
-                            onClick={() => setActiveTrack(track.id)}
-                            className={`relative flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium transition-colors ${
-                              isActive ? 'text-ink' : 'text-muted hover:text-ink'
-                            }`}
-                          >
-                            {isActive && (
-                              <motion.span
-                                layoutId="hero-track-pill"
-                                transition={{
-                                  type: 'spring',
-                                  stiffness: 420,
-                                  damping: 30,
-                                }}
-                                className="absolute inset-0 rounded-lg border border-line bg-card shadow-2xs"
-                              />
-                            )}
-                            <Icon className="relative z-10 h-3.5 w-3.5 text-accent" />
-                            <span className="relative z-10">{track.label}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="mt-3 min-h-[58px] px-1">
-                      <AnimatePresence mode="wait">
-                        <motion.p
-                          key={currentTrack.id}
-                          initial={{ opacity: 0, y: 6 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -6 }}
-                          transition={{ duration: 0.18 }}
-                          className="text-xs leading-relaxed text-muted"
-                        >
-                          {currentTrack.summary}
-                        </motion.p>
-                      </AnimatePresence>
-                    </div>
-                  </div>
-                </SpotlightCard>
-              </TiltCard>
+                      <Icon className="h-4 w-4" />
+                    </motion.a>
+                  );
+                })}
+              </div>
             </motion.div>
           </div>
+
+          {/* Right 5 Cols: Interactive Engineering Workbench Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.16, ease: easeOutExpo }}
+            className="lg:col-span-5"
+          >
+            <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/10 dark:shadow-black/50">
+              {/* Top Interactive Tab Switcher */}
+              <div className="flex items-center gap-1 border-b border-line bg-elevated/60 p-1.5">
+                {workbenchTabs.map((tab) => {
+                  const Icon = tab.icon;
+                  const active = tab.id === activeTab;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`relative flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
+                        active ? 'text-ink' : 'text-muted hover:text-ink'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="workbench-tab-bg"
+                          transition={{
+                            type: 'spring',
+                            stiffness: 420,
+                            damping: 32,
+                          }}
+                          className="absolute inset-0 rounded-xl border border-line bg-surface shadow-xs"
+                        />
+                      )}
+                      <Icon className="relative z-10 h-3.5 w-3.5 text-accent" />
+                      <span className="relative z-10">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Animated Workbench Panel */}
+              <div className="p-6">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentTab.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.22, ease: easeOutExpo }}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[11px] font-semibold text-accent">
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                        {currentTab.badge}
+                      </span>
+                      <span className="font-mono text-[11px] text-faint">
+                        CS110 → CS266
+                      </span>
+                    </div>
+
+                    <h2 className="mt-4 font-display text-xl font-bold tracking-tight text-ink">
+                      {currentTab.title}
+                    </h2>
+
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      {currentTab.description}
+                    </p>
+
+                    <dl className="mt-5 divide-y divide-line rounded-xl border border-line bg-canvas/60 px-4">
+                      {currentTab.specs.map((spec) => (
+                        <div
+                          key={spec.key}
+                          className="flex items-center justify-between gap-4 py-2.5 text-xs"
+                        >
+                          <dt className="text-faint">{spec.key}</dt>
+                          <dd className="text-right font-mono font-medium text-ink">
+                            {spec.val}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    <div className="mt-5 flex items-center justify-between">
+                      <span className="text-xs text-faint">
+                        Target: Full-Stack · Backend · QA
+                      </span>
+                      <a
+                        href={currentTab.link.href}
+                        target={
+                          currentTab.link.href.startsWith('http')
+                            ? '_blank'
+                            : undefined
+                        }
+                        rel={
+                          currentTab.link.href.startsWith('http')
+                            ? 'noopener noreferrer'
+                            : undefined
+                        }
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-accent transition-opacity hover:opacity-80"
+                      >
+                        {currentTab.link.label}
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+          </motion.div>
         </div>
-      </section>
-    </>
+      </motion.div>
+    </section>
   );
 }

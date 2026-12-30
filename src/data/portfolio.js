@@ -112,7 +112,7 @@ export const featuredProjects = [
     title: 'Employee Leave Management System (Team PYXIS)',
     category: 'Full-SDLC Team Project · Sem 3 to Sem 5',
     timeline: '2025 – 2026',
-    role: 'Requirements Analyst, Java Developer, HCI & QA Tester',
+    role: 'Requirements Analyst, Java Developer, HCI & QA Documentation',
     client: 'Klinik Pergigian Dr. Mohammad Rembau',
     image: '/images/pyxis-elms-showcase.jpg',
     imageAlt:
@@ -124,11 +124,11 @@ export const featuredProjects = [
     problem:
       'Manual leave tracking at the dental clinic made it difficult for management to verify remaining leave balances, prevent overlapping staff absences, and keep auditable approval records.',
     solution:
-      'Gathered clinic requirements in Semester 3, designed the database schema, UI/HCI layouts, and Java Jakarta EE web application in Semester 4, and completed structured system testing and bug verification in Semester 5.',
+      'Gathered clinic requirements in Semester 3, designed the database schema, UI/HCI layouts, and Java Jakarta EE web application in Semester 4, and co-authored the Software Test Description (STD), Software Test Report (STR), and test cases in Semester 5 for independent evaluation by another team.',
     engineeringHighlights: [
       'Semester 3 (ISP501): Gathered clinic workflows and wrote functional/non-functional system requirements.',
       'Semester 4 (ISP551, ICT502, CSC584, ICT551): Built system architecture, Oracle database schema, HCI-aligned UI, and Java JSP/Servlet MVC modules.',
-      'Semester 5 (ISP601): Authored structured test cases, executed end-to-end system testing, and logged defect reports.',
+      'Semester 5 (ISP601): Co-authored Software Test Description (STD), Software Test Report (STR), and structured test cases for independent cross-team evaluation.',
       'Delivered a working centralized leave system tailored to real clinic staff workflows.',
     ],
     techStack: [
@@ -156,9 +156,9 @@ export const qaHighlight = {
   imageCaption:
     'Evaluating another team’s Catering Equipment Management System (CEMS) during live system testing with our test documentation suite.',
   description:
-    'Beyond testing our own Team PYXIS build in Semester 5, I served as an independent software tester evaluating another team’s Catering Equipment Management System (CEMS). Acting as an external QA reviewer trained me to challenge assumptions, catch edge-case bugs, and write clear reproduction steps for developers.',
+    'In Semester 5 (ISP601), while our team prepared the STD, STR, and test cases for another group to evaluate Team PYXIS, I served as an independent QA tester evaluating another team’s Catering Equipment Management System (CEMS). Acting as an external QA reviewer trained me to challenge assumptions, catch edge-case bugs, and write clear reproduction steps for developers.',
   deliverables: [
-    'Authored structured black-box test cases and test documentation',
+    'Evaluated the external team’s CEMS system through structured black-box testing',
     'Executed functional, boundary-value, and UI validation across live devices',
     'Logged reproducible bug reports and verified fixes before final sign-off',
   ],

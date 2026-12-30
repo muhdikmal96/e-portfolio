@@ -9,7 +9,7 @@ import ContactSection from './components/ContactSection';
 export default function App() {
   return (
     <MotionConfig reducedMotion="never">
-      <div className="min-h-screen bg-paper text-ink">
+      <div className="min-h-screen bg-canvas text-ink">
         <Navbar />
         <main>
           <Hero />

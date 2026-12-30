@@ -1,84 +1,116 @@
-import { motion } from 'framer-motion';
-import { Layout, Server, Database, ClipboardCheck } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { skillGroups } from '../data/portfolio';
-import { SpotlightCard } from './MotionPrimitives';
+import ScrollFade from './ScrollFade';
 
-const iconMap = {
-  frontend: Layout,
-  backend: Server,
-  database: Database,
-  engineering: ClipboardCheck,
-};
+const filterOptions = [
+  { id: 'all', label: 'All layers' },
+  { id: 'frontend', label: 'Front-End' },
+  { id: 'backend', label: 'Back-End' },
+  { id: 'database', label: 'Database & Cloud' },
+  { id: 'engineering', label: 'Systems & QA' },
+];
 
 export default function SkillsSection() {
+  const [activeFilter, setActiveFilter] = useState('all');
+
+  const visibleGroups =
+    activeFilter === 'all'
+      ? skillGroups
+      : skillGroups.filter((g) => g.id === activeFilter);
+
   return (
     <section id="skills" className="border-b border-line py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.5 }}
-          className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"
-        >
+        <ScrollFade className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs tracking-wider text-accent uppercase">
-              02 / Capabilities
-            </p>
-            <h2 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">
-              Technical Skills
+            <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-5xl">
+              Technical Stack
             </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+              Filter by engineering layer — tools applied across deployed web apps, relational databases, and QA evaluations.
+            </p>
           </div>
-          <p className="max-w-md text-sm text-muted">
-            Grouped by engineering layer—focused on tools applied directly across my Final Year Project, full-SDLC builds, and QA evaluations.
-          </p>
-        </motion.div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {skillGroups.map((group, index) => {
-            const Icon = iconMap[group.id] || Layout;
-            return (
-              <SpotlightCard
-                key={group.category}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.2 }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{ y: -4 }}
-                className="rounded-2xl border border-line bg-card p-6 shadow-2xs transition-colors hover:border-accent/50 sm:p-7"
+          {/* Sliding Spring Pill Filter */}
+          <div
+            className="flex flex-wrap gap-1 rounded-2xl border border-line bg-surface p-1"
+            role="group"
+            aria-label="Filter capabilities by engineering layer"
+          >
+            {filterOptions.map((opt) => {
+              const active = activeFilter === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setActiveFilter(opt.id)}
+                  aria-pressed={active}
+                  className={`relative rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    active ? 'text-accent-ink' : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="skills-filter-pill"
+                      transition={{
+                        type: 'spring',
+                        stiffness: 420,
+                        damping: 32,
+                      }}
+                      className="absolute inset-0 rounded-xl bg-accent"
+                    />
+                  )}
+                  <span className="relative z-10">{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </ScrollFade>
+
+        {/* Animated Layout-Reflowing Matrix */}
+        <ScrollFade className="mt-10">
+          <motion.div
+            layout
+            className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface"
+          >
+          <AnimatePresence mode="popLayout">
+            {visibleGroups.map((group) => (
+              <motion.div
+                key={group.id}
+                layout
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                className="grid grid-cols-1 gap-4 p-6 lg:grid-cols-12 lg:items-center lg:gap-8 sm:p-7"
               >
-                <div className="flex items-start gap-3.5">
-                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-subtle text-accent transition-colors group-hover/spot:border-accent/40 group-hover/spot:bg-accent-soft">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-semibold text-ink">
-                      {group.category}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted">{group.description}</p>
-                  </div>
+                <div className="lg:col-span-4">
+                  <h3 className="font-display text-lg font-bold tracking-tight text-ink">
+                    {group.category}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">
+                    {group.description}
+                  </p>
                 </div>
 
-                <ul className="mt-5 flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-2 lg:col-span-8">
                   {group.items.map((skill) => (
                     <motion.li
                       key={skill}
-                      whileHover={{ y: -2, scale: 1.03 }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                      className="rounded-lg border border-line bg-subtle px-2.5 py-1 font-mono text-xs text-ink/90 transition-colors hover:border-accent/50 hover:text-accent"
+                      whileHover={{ y: -2 }}
+                      transition={{ duration: 0.14 }}
+                      className="rounded-xl border border-line bg-elevated/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent/60 hover:text-accent"
                     >
                       {skill}
                     </motion.li>
                   ))}
                 </ul>
-              </SpotlightCard>
-            );
-          })}
-        </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+          </motion.div>
+        </ScrollFade>
       </div>
     </section>
   );
