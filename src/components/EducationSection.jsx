@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import {
   GraduationCap,
-  Award,
   Calendar,
   BookOpen,
   Briefcase,
@@ -266,13 +265,6 @@ export default function EducationSection() {
                       · {deg.level}
                     </span>
                   </div>
-
-                  {deg.cgpa && (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-accent-soft px-2.5 py-1 font-mono text-xs font-semibold text-accent">
-                      <Award className="h-3.5 w-3.5" />
-                      CGPA {deg.cgpa}
-                    </span>
-                  )}
                 </div>
 
                 <h3 className="mt-4 font-serif text-2xl leading-snug text-ink">

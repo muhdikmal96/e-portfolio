@@ -19,8 +19,6 @@ export const profile = {
   githubHandle: 'muhdikmal96',
   linkedinUrl: 'https://www.linkedin.com/in/ikmalrussli',
   linkedinHandle: 'linkedin.com/in/ikmalrussli',
-  // Place your PDF at public/resume.pdf to enable direct resume download
-  resumePath: '/resume.pdf',
   heroMetrics: [
     { value: 3, suffix: '', label: 'Web Systems Built' },
     { value: 2, suffix: '', label: 'Verified QA Certs' },
@@ -303,7 +301,6 @@ export const education = {
       institution: 'Universiti Teknologi MARA (UiTM) Cawangan Melaka, Kampus Jasin',
       faculty: 'College of Computing, Informatics and Mathematics',
       period: 'Mar 2025 – Jul 2027 (Expected)',
-      cgpa: '3.04 / 4.00',
       highlight: 'CST699 Industrial Training · 20 Weeks (15 Feb – 2 Jul 2027)',
     },
     {
@@ -313,7 +310,6 @@ export const education = {
       institution: 'Universiti Teknologi MARA (UiTM) Cawangan Melaka, Kampus Jasin',
       faculty: 'College of Computing, Informatics and Mathematics',
       period: 'Oct 2022 – Feb 2025 · Interned at TF UTeM',
-      cgpa: null,
       highlight:
         'Credit-exempted directly into Degree Part 3 with strong grounding in Programming I & II, Object-Oriented Programming, Data Communication, and Front-End fundamentals.',
     },

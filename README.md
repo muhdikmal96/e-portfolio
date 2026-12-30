@@ -19,5 +19,4 @@ npm run preview
 ## Quick Customization
 
 - **Content & Links:** Edit [`src/data/portfolio.js`](src/data/portfolio.js) to update your LinkedIn URL, project links, or add new projects.
-- **Resume PDF:** Drop your resume file into `public/resume.pdf` so the **Resume** button opens it directly.
 - **Deploy (Free):** Push this folder to GitHub and import the repository in **Vercel** or **Netlify** (framework preset: `Vite`, build command: `npm run build`, output directory: `dist`).

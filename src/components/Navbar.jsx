@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
-import { Moon, Sun, Menu, X, FileText } from 'lucide-react';
+import { Moon, Sun, Menu, X } from 'lucide-react';
 import { profile } from '../data/portfolio';
 
 const navLinks = [
@@ -82,18 +82,6 @@ export default function Navbar() {
             </AnimatePresence>
           </motion.button>
 
-          <motion.a
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.97 }}
-            href={profile.resumePath}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-lg border border-line bg-card px-3.5 py-2 text-xs font-semibold text-ink shadow-2xs transition-colors hover:border-accent/60 hover:text-accent sm:inline-flex"
-          >
-            <FileText className="h-3.5 w-3.5 text-accent" />
-            Resume
-          </motion.a>
-
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -132,16 +120,6 @@ export default function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <a
-                href={profile.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-lg border border-line bg-card px-3.5 py-2 text-xs font-medium text-ink"
-              >
-                <FileText className="h-3.5 w-3.5 text-accent" />
-                View Resume (PDF)
-              </a>
             </nav>
           </motion.div>
         )}

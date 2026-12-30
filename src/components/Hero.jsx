@@ -7,7 +7,6 @@ import {
 } from 'framer-motion';
 import {
   ArrowDownRight,
-  FileText,
   Github,
   Linkedin,
   Mail,
@@ -168,19 +167,6 @@ export default function Hero() {
                   >
                     View Projects
                     <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-                  </motion.a>
-                </Magnetic>
-
-                <Magnetic strength={0.2}>
-                  <motion.a
-                    whileTap={{ scale: 0.96 }}
-                    href={profile.resumePath}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-4 py-3 text-sm font-medium text-ink shadow-2xs transition-colors hover:border-accent/60 hover:text-accent"
-                  >
-                    <FileText className="h-4 w-4 text-accent" />
-                    Resume
                   </motion.a>
                 </Magnetic>
 
