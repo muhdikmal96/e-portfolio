@@ -22,7 +22,7 @@ const workbenchTabs = [
     id: 'qa',
     label: 'QA Track',
     icon: ShieldCheck,
-    badge: 'Software QA Focus',
+    badge: 'Verified QA Certs',
     title: 'UAT, Playwright, Postman & QA Docs',
     description:
       'Served as an independent QA tester evaluating CEMS, co-authored STD/STR & test cases for Team PYXIS, and earned verified Playwright & Postman credentials.',
@@ -149,7 +149,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.08, ease: easeOutExpo }}
               className="mt-7 font-display text-4xl leading-[1.03] font-extrabold tracking-[-0.035em] text-ink text-balance sm:text-6xl"
             >
-              Software QA &amp; Testing Intern with full-stack system knowledge.
+              Software QA, Testing &amp; Full-Stack Web Intern.
             </motion.h1>
 
             <motion.p
@@ -329,7 +329,7 @@ export default function Hero() {
 
                     <div className="mt-5 flex items-center justify-between">
                       <span className="text-xs text-faint">
-                        Target: Software QA · UAT · System Analyst
+                        Target: Software QA · Full-Stack · System Analyst
                       </span>
                       <a
                         href={currentTab.link.href}

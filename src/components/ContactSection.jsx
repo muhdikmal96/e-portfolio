@@ -36,7 +36,7 @@ export default function ContactSection() {
                 Open for 2027 Internship Placement.
               </h2>
               <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-muted sm:text-base">
-                Looking for a 20-week industrial training placement ({profile.internshipPeriod}) where I can contribute to Software QA, UAT, system testing, or systems analysis teams — backed by hands-on full-stack and database experience.
+                Looking for a 20-week industrial training placement ({profile.internshipPeriod}) where I can contribute to Software QA, system testing, full-stack web development, or systems analysis teams.
               </p>
             </div>
 

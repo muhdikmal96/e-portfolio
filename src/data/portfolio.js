@@ -1,14 +1,14 @@
 export const profile = {
   fullName: 'Muhammad Ikmal Bin Russli',
   shortName: 'Ikmal',
-  roleTarget: 'Software QA · Testing · System Analyst Intern',
+  roleTarget: 'Software QA · Full-Stack Web · System Analyst Intern',
   availabilityBadge: 'Available for Degree Internship · Feb – Jul 2027',
   internshipPeriod: '15 February 2027 – 2 July 2027 (20 Weeks)',
   location: 'Melaka, Malaysia · Open to Relocation & Hybrid',
   portrait: '/images/ikmal-profile.jpg',
   portraitAlt: 'Portrait of Muhammad Ikmal Bin Russli',
   headline:
-    'Software QA & Testing Intern with full-stack system knowledge.',
+    'Software QA, Testing & Full-Stack Web Intern.',
   summary:
     'With a Diploma in Computer Science (CS110) and prior internship experience building the Drone Training Evaluation System at TF UTeM, I am now completing my B.IS (Hons.) in Information Systems Engineering (CS266) at UiTM Melaka Kampus Jasin.',
   email: 'muhdikmal0425@gmail.com',
@@ -28,7 +28,7 @@ export const profile = {
   quickFacts: [
     {
       label: 'Target Roles',
-      value: 'Software QA, UAT, or System Analyst Intern',
+      value: 'Software QA, Full-Stack Web, or System Analyst',
     },
     {
       label: 'Internship Window',
