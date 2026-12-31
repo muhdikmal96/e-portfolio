@@ -22,7 +22,7 @@ export const profile = {
   heroMetrics: [
     { value: 3, suffix: '', label: 'Web Systems Built' },
     { value: 2, suffix: '', label: 'Verified QA Certs' },
-    { value: 5.5, decimals: 1, suffix: ' mo', label: 'Prior Intern (TF UTeM)' },
+    { value: 6, suffix: ' mo', label: 'Prior Intern (TF UTeM)' },
     { value: 20, suffix: ' wks', label: '2027 Intern Window' },
   ],
   quickFacts: [
@@ -234,7 +234,7 @@ export const experience = [
     organization: 'Teaching Factory UTeM (TF UTeM)',
     location: 'Universiti Teknikal Malaysia Melaka (UTeM)',
     period: '9 Sep 2024 – 21 Feb 2025',
-    duration: '5.5 Months',
+    duration: '6 Months',
     summary:
       'Built the Drone Training Evaluation System (DTES) in PHP, MySQL, HTML/CSS, and JavaScript to digitize evaluator onboarding, flight and drone test checklists, result scoring, email recovery via PHPMailer, and automated evaluation reports. Also assisted with workstation diagnostics and breakdown reporting for the TF Design Studio.',
     highlights: [

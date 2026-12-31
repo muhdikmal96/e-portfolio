@@ -52,7 +52,7 @@ const workbenchTabs = [
     id: 'internship',
     label: 'TF UTeM',
     icon: Terminal,
-    badge: '5.5 Mo Prior Intern',
+    badge: '6 Mo Prior Intern',
     title: 'Drone Training Evaluation System',
     description:
       'Built end-to-end in PHP, MySQL, and JavaScript at Teaching Factory UTeM to digitize evaluator onboarding, flight checklists, and automated reports.',
